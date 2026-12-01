@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
+    public EyeController eyeController;
+
     [Header("Flight Movement")]
     public float maxSpeed = 6f;
     public float acceleration = 20f;
@@ -66,6 +68,7 @@ public class PlayerController : MonoBehaviour
     public TMP_Text ending1TmpText;
     public TMP_Text ending2TmpText;
     public TMP_Text ending3TmpText;
+    public TMP_Text credits;
     public float endingFadeDuration = 3f;
     public float endingRespawnTime = 5f;
     public AudioSource endingAudioSource;
@@ -415,12 +418,14 @@ public class PlayerController : MonoBehaviour
 
             SetAlpha(endingImage, alpha * (240f / 255f));
             SetAlpha(selectedEnding, alpha);
+            SetAlpha(credits, alpha);
 
             yield return null;
         }
 
         SetAlpha(endingImage, 240f / 255f);
         SetAlpha(selectedEnding, 1f);
+        SetAlpha(credits, 1f);
     }
 
     private IEnumerator HitStop(float hitStopDuration)
@@ -508,6 +513,7 @@ public class PlayerController : MonoBehaviour
             {
                 endingStarted = true;
 
+                eyeController.enabled = false;
                 currentBobbingSpeed = 0f;
                 currentBobbingHeightMultiplier = 0f;
                 moveVelocity = Vector2.zero;
