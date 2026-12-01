@@ -54,5 +54,8 @@ TagManager:
   - name: DeathEffect
     uniqueID: 3333797899
     locked: 0
+  - name: Foreground
+    uniqueID: 2660880623
+    locked: 0
   m_RenderingLayers:
   - Default
