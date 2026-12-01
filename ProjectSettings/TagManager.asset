@@ -3,7 +3,11 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Wall
+  - SafeZone
+  - EyeLight
+  - Collectible
   layers:
   - Default
   - TransparentFX
@@ -46,6 +50,9 @@ TagManager:
     locked: 0
   - name: Player
     uniqueID: 2032649479
+    locked: 0
+  - name: DeathEffect
+    uniqueID: 3333797899
     locked: 0
   m_RenderingLayers:
   - Default
