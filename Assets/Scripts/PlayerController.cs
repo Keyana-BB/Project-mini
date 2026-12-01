@@ -1,7 +1,10 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using TMPro;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -9,6 +12,10 @@ public class PlayerController : MonoBehaviour
     public float maxSpeed = 6f;
     public float acceleration = 20f;
     public float deceleration = 15f;
+    public float touchingWallMaxSpeed = 2f;
+    public float wallHitStopDuration = 0.1f;
+    public float wallScreenShakeDuration = 0.25f;
+    public float wallScreenShakeStrength = 0.15f;
     public float flyingSoundStartTime = 0.3f;
     public float flyingSoundEndTime = 0.6f;
     public float flyingSoundLoopDelay = 0.2f;
@@ -35,9 +42,9 @@ public class PlayerController : MonoBehaviour
     public float bobbingHeightLerpTime = 5f;      // how fast the bobbing eases to the target
 
     [Header("Death Settings")]
-    public float hitStopDuration = 0.1f;
-    public float screenShakeDuration = 0.25f;
-    public float screenShakeStrength = 0.15f;
+    public float deathHitStopDuration = 0.1f;
+    public float deathScreenShakeDuration = 0.25f;
+    public float deathScreenShakeStrength = 0.15f;
     public float respawnDelay = 2f;
     public float deathGravityScale = 2f;
     public float deathSoundStartTime = 0f;
@@ -49,9 +56,20 @@ public class PlayerController : MonoBehaviour
     [Header("Collectible Settings")]
     public float collectibleSoundStartTime = 0f;
     public float collectibleSoundEndTime = 1f;
+    public int amountToCollect = 7;
     public GameObject collectibleEffect;
     public AudioClip collectibleSound;
     public AudioSource collectibleAudioSource;
+
+    [Header("Ending")]
+    public Image endingImage;
+    public TMP_Text ending1TmpText;
+    public TMP_Text ending2TmpText;
+    public TMP_Text ending3TmpText;
+    public float endingFadeDuration = 3f;
+    public float endingRespawnTime = 5f;
+    public AudioSource endingAudioSource;
+    public AudioClip endingSound;
 
     // ==== Runtime ==== //
     bool facingRight = false;
@@ -62,9 +80,21 @@ public class PlayerController : MonoBehaviour
     private Vector2 moveVelocity;
     private float lastBobOffset;
     bool isDead = false;
+    bool endingStarted = false;
     bool isInvincible = false;
     bool isMoving = false;
     bool wasMoving = false;
+    bool isTouchingWall = false;
+    int currentAmountToCollect;
+    List<string> collectedItems = new List<string>();
+    enum Ending
+    {
+        None,
+        Flower,
+        Other,
+        Secret
+    }
+    Ending currentEnding = Ending.None;
 
     // ==== Component References ==== //
     private Rigidbody2D rb;
@@ -92,9 +122,15 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
+        currentAmountToCollect = amountToCollect;
         currentBobbingHeightMultiplier = idleBobbingHeightMultiplier;
         currentBobbingSpeed = idleBobbingSpeed;
         lastBobOffset = GetFlightBobOffset();
+
+        SetAlpha(endingImage, 0f);
+        SetAlpha(ending1TmpText, 0f);
+        SetAlpha(ending2TmpText, 0f);
+        SetAlpha(ending3TmpText, 0f);
     }
 
     private void Update()
@@ -109,10 +145,13 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (isDead) return;
+        if (isDead || endingStarted) return;
+
+        rb.angularVelocity = 0f;
 
         Vector2 input = moveAction.ReadValue<Vector2>();
-        Vector2 targetVelocity = input.normalized * maxSpeed;
+        float desiredSpeed = isTouchingWall ? touchingWallMaxSpeed : maxSpeed;
+        Vector2 targetVelocity = input.normalized * desiredSpeed;
 
         RotatePlayer(input.normalized);
 
@@ -216,8 +255,8 @@ public class PlayerController : MonoBehaviour
         isMoving = false;
 
         // Death feedback.
-        StartCoroutine(HitStop());
-        StartCoroutine(ScreenShake());
+        StartCoroutine(HitStop(deathHitStopDuration));
+        StartCoroutine(ScreenShake(deathScreenShakeDuration, deathScreenShakeStrength));
 
         currentBobbingSpeed = 0f;
         currentBobbingHeightMultiplier = 0f;
@@ -278,7 +317,113 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private IEnumerator HitStop()
+    private void CheckEndingProgress()
+    {
+        // Secret sequence
+        string[] secretSequence =
+        {
+        "Other",
+        "Flower",
+        "Other",
+        "Flower",
+        "Other",
+        "Flower",
+        "Other"
+    };
+
+        // Check whether the collected sequence matches the secret sequence
+        bool secretMatch = true;
+
+        for (int i = 0; i < collectedItems.Count; i++)
+        {
+            if (collectedItems[i] != secretSequence[i])
+            {
+                secretMatch = false;
+                break;
+            }
+        }
+
+        if (secretMatch && collectedItems.Count == 7)
+        {
+            currentEnding = Ending.Secret;
+            return;
+        }
+
+        // Don't overwrite an already established normal ending
+        if (currentEnding != Ending.None)
+            return;
+
+        int flowers = 0;
+        int others = 0;
+
+        foreach (string item in collectedItems)
+        {
+            if (item == "Flower")
+                flowers++;
+            else if (item == "Other")
+                others++;
+        }
+
+        if (flowers >= 3)
+            currentEnding = Ending.Flower;
+
+        else if (others >= 4)
+            currentEnding = Ending.Other;
+    }
+
+    private void SetAlpha(Graphic graphic, float alpha)
+    {
+        Color color = graphic.color;
+        color.a = alpha;
+        graphic.color = color;
+    }
+
+    private void DisplayEnding()
+    {
+        TMP_Text selectedEnding = null;
+
+        switch (currentEnding)
+        {
+            case Ending.Flower:
+                selectedEnding = ending1TmpText;
+                break;
+
+            case Ending.Other:
+                selectedEnding = ending2TmpText;
+                break;
+
+            case Ending.Secret:
+                selectedEnding = ending3TmpText;
+                break;
+        }
+
+        if (selectedEnding != null)
+        {
+            StartCoroutine(FadeInEnding(selectedEnding));
+        }
+    }
+
+    private IEnumerator FadeInEnding(TMP_Text selectedEnding)
+    {
+        float elapsedTime = 0f;
+
+        while (elapsedTime < endingFadeDuration)
+        {
+            elapsedTime += Time.deltaTime;
+
+            float alpha = Mathf.Lerp(0f, 1f, elapsedTime / endingFadeDuration);
+
+            SetAlpha(endingImage, alpha * (240f / 255f));
+            SetAlpha(selectedEnding, alpha);
+
+            yield return null;
+        }
+
+        SetAlpha(endingImage, 240f / 255f);
+        SetAlpha(selectedEnding, 1f);
+    }
+
+    private IEnumerator HitStop(float hitStopDuration)
     {
         float previousTimeScale = Time.timeScale;
 
@@ -289,7 +434,7 @@ public class PlayerController : MonoBehaviour
         Time.timeScale = previousTimeScale;
     }
 
-    private IEnumerator ScreenShake()
+    private IEnumerator ScreenShake(float screenShakeDuration, float screenShakeStrength)
     {
         Camera mainCamera = Camera.main;
 
@@ -324,11 +469,17 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Wall"))
         {
-            Die();
+            isTouchingWall = true;
+            StartCoroutine(HitStop(wallHitStopDuration));
+            StartCoroutine(ScreenShake(wallScreenShakeDuration, wallScreenShakeStrength));
         }
-        else
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Wall"))
         {
-            isDead = false;
+            isTouchingWall = false;
         }
     }
 
@@ -336,16 +487,37 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Collectible"))
         {
+            string itemName = collision.gameObject.name.Replace("(Clone)", "").Trim();
+            collectedItems.Add(itemName);
+            CheckEndingProgress();
+
             if (collectibleEffect != null)
             {
                 GameObject instantiatedCollectibleEffect = Instantiate(collectibleEffect);
-                collectibleEffect.transform.position = transform.position;
+                instantiatedCollectibleEffect.transform.position = transform.position;
             }
             if (collectibleSound != null)
             {
                 StartCoroutine(PlaySound(collectibleSoundStartTime, collectibleSoundEndTime, collectibleSound, collectibleAudioSource));
             }
             Destroy(collision.gameObject);
+
+            currentAmountToCollect--;
+
+            if (collectedItems.Count >= 7)
+            {
+                endingStarted = true;
+
+                currentBobbingSpeed = 0f;
+                currentBobbingHeightMultiplier = 0f;
+                moveVelocity = Vector2.zero;
+                rb.angularVelocity = 0f;
+                rb.linearVelocity = Vector2.zero;
+
+                DisplayEnding();
+                StartCoroutine(PlaySound(0f, endingRespawnTime, endingSound, endingAudioSource));
+                Invoke("Respawn", endingRespawnTime);
+            }
         }
 
         if (collision.gameObject.CompareTag("SafeZone"))
