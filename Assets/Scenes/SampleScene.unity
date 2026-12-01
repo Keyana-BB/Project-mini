@@ -8065,10 +8065,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Alors que tu voltiges, portant le poids des \xE9tranges merveilles de
-    la nuit, tu observes ceux de ton esp\xE8ce. En qu\xEAte d\u2019un amour, tu les
-    vois voleter vers le clair de lune, en vain. Si seulement les fleurs pouvaient
-    \xE9clore dans le ciel."
+  m_text: "Secret: Alors que tu fr\xE9mis, portant le poids des bizarreries de la
+    nuit, tu observes d'autres de ton esp\xE8ce. Alors que tu cherches un amant,
+    tu les vois voltiger vers la lumi\xE8re de la lune en vain. Si seulement des
+    fleurs poussaient dans le ciel."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -14125,10 +14125,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Bien que cela ne soit pas dans ta nature, tu m\xE9dites sur les merveilles
-    du cabinet de curiosit\xE9s que tu as jadis contempl\xE9 dans une lumi\xE8re
-    aveuglante. Tu as poursuivi tes r\xEAves de richesse, ni l\u2019amour ni la nature,
-    faisant instinctivement de la soie une arme, tel un taxidermiste."
+  m_text: "Soie: Bien que ce ne soit pas dans ta nature, tu r\xE9fl\xE9chis \xE0
+    les merveilles pour le cabinet de curiosit\xE9s que tu as autrefois vu dans une
+    lumi\xE8re aveuglante. Tu cherchais des r\xEAves riches, pas l'amour, pas la
+    nature, utilisant na\xEFvement la soie comme armement pour devenir un taxidermiste."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -20289,7 +20289,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "R\xE9alisation Keyana Bastien-Bisson\nProgrammation Karl-Anthony Bastien-Bisson\n\xA9
-    2025"
+    2026"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -27710,9 +27710,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Tu voltiges dans la nuit, pollinisant pour que le peuple de l\u2019aube
-    puisse survivre gr\xE2ce aux fruits de ton labeur. Et, comme le veut ta nature,
-    tu te laisses d\xE9p\xE9rir, te sacrifiant pour les r\xEAveurs nouveau-n\xE9s."
+  m_text: "Pollinisateur: Tu voltiges dans la nuit, pollinisant pour que les habitants
+    de l'aube survivent \xE0 tes finis f\xE9condes. Et par ta nature, tu mourras
+    de faim, un sacrifice pour les r\xEAveurs nouveau-n\xE9s."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
