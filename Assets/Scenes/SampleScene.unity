@@ -31611,8 +31611,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.024090052, y: -4.279992}
-  m_Size: {x: 1.2227004, y: 4.2280617}
+  m_Offset: {x: -0.13326252, y: -4.279992}
+  m_Size: {x: 1.4410453, y: 4.2280617}
   m_Direction: 0
 --- !u!61 &1978485814
 BoxCollider2D:
@@ -31648,7 +31648,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.03211999, y: -6.374665}
+  m_Offset: {x: -0.25046498, y: -7.138872}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -31658,7 +31658,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.1884403, y: 1.67278}
+  m_Size: {x: 2.6251302, y: 3.2011948}
   m_EdgeRadius: 0
 --- !u!1 &1993904227
 GameObject:
